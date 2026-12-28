@@ -41,17 +41,6 @@
       padding: 0 22px;
     }
 
-    /* TOPO MINIMALISTA */
-    .top-bar {
-      background: var(--text);
-      color: #f5ebe4;
-      text-align: center;
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 8px 16px;
-    }
-
     header {
       background: rgba(250, 247, 245, 0.92);
       backdrop-filter: blur(10px);
@@ -135,7 +124,7 @@
 
     /* HERO BOUTIQUE */
     .hero {
-      padding: 52px 0 38px;
+      padding: 52px 0 48px;
       display: grid;
       grid-template-columns: 1fr 0.92fr;
       gap: 44px;
@@ -235,7 +224,7 @@
       padding-bottom: 1px;
     }
 
-    /* DESTAQUE EM ARCO */
+    /* SLIDER MODERNO */
     .hero-arch-wrap {
       position: relative;
       display: flex;
@@ -244,9 +233,9 @@
 
     .arch-frame {
       width: 100%;
-      max-width: 400px;
-      aspect-ratio: 4 / 4.7;
-      border-radius: 220px 220px 24px 24px;
+      max-width: 440px;
+      aspect-ratio: 4 / 4;
+      border-radius: 20px;
       overflow: hidden;
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -303,54 +292,6 @@
       cursor: pointer;
       font-size: 1rem;
       line-height: 1;
-    }
-
-    /* ATALHOS DE CATEGORIA */
-    .category-tiles {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin: 12px 0 48px;
-    }
-
-    .tile {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-    }
-
-    .tile:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-
-    .tile h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.1;
-    }
-
-    .tile span {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .tile-count {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--surface-soft);
-      padding: 6px 12px;
-      border-radius: 999px;
     }
 
     /* CATÁLOGO */
@@ -700,21 +641,11 @@
       border: 1px solid var(--border);
     }
 
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 28px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
     @media (max-width: 900px) {
       .nav { grid-template-columns: auto 1fr; }
       .nav-left { display: none; }
       .brand { text-align: left; }
       .hero { grid-template-columns: 1fr; padding-top: 32px; text-align: left; }
-      .category-tiles { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
@@ -725,14 +656,11 @@
 </head>
 <body>
 
-  <div class="top-bar">Atendimento direto pelo WhatsApp · Siga @vick_belle17 no Instagram</div>
-
   <header>
     <div class="container nav">
       <div class="nav-left">
-        <a href="#catalogo" onclick="selecionarCategoria('Unhas')">Unhas</a>
-        <a href="#catalogo" onclick="selecionarCategoria('Joias')">Joias</a>
-        <a href="#catalogo" onclick="selecionarCategoria('Móveis')">Móveis</a>
+        <a href="#catalogo">Vitrine</a>
+        <a href="https://www.instagram.com/vick_belle17/" target="_blank" rel="noopener">Instagram</a>
       </div>
 
       <a href="#topo" class="brand">
@@ -750,10 +678,10 @@
     <!-- HERO -->
     <section class="hero">
       <div>
-        <div class="hero-tag">Unhas · Joias · Móveis</div>
-        <h1>Detalhes que <em>transformam</em> o seu dia.</h1>
+        <div class="hero-tag">Studio e Boutique · RJ</div>
+        <h1>Escolhas feitas para <em>valorizar</em> você.</h1>
         <p>
-          Uma curadoria especial pensada para você escolher seu próximo serviço de unhas, sua joia favorita ou o móvel ideal com atendimento rápido pelo WhatsApp.
+          Serviços de unhas, semijoias e móveis com preços sempre atualizados e atendimento personalizado pelo WhatsApp.
         </p>
 
         <div class="hero-buttons">
@@ -769,10 +697,10 @@
         </div>
       </div>
 
-      <!-- VITRINE EM ARCO -->
+      <!-- SLIDER DE DESTAQUE -->
       <div class="hero-arch-wrap">
         <div class="arch-frame">
-          <img id="hero-slide-img" src="https://via.placeholder.com/500x600?text=Isabelle" alt="Destaque Isabelle">
+          <img id="hero-slide-img" src="https://via.placeholder.com/500x500?text=Isabelle" alt="Destaque Isabelle">
           <div class="arch-caption">
             <div>
               <strong id="hero-slide-title">Catálogo Isabelle</strong>
@@ -784,31 +712,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ATALHOS DE CATEGORIA -->
-    <section class="category-tiles">
-      <div class="tile" onclick="irParaCategoria('Unhas')">
-        <div>
-          <h3>Unhas</h3>
-          <span>Agende seu horário</span>
-        </div>
-        <div class="tile-count" id="count-unhas">0 itens</div>
-      </div>
-      <div class="tile" onclick="irParaCategoria('Joias')">
-        <div>
-          <h3>Joias</h3>
-          <span>Peças selecionadas</span>
-        </div>
-        <div class="tile-count" id="count-joias">0 itens</div>
-      </div>
-      <div class="tile" onclick="irParaCategoria('Móveis')">
-        <div>
-          <h3>Móveis</h3>
-          <span>Pronta entrega e encomenda</span>
-        </div>
-        <div class="tile-count" id="count-moveis">0 itens</div>
       </div>
     </section>
 
@@ -838,10 +741,6 @@
       </div>
     </section>
   </main>
-
-  <footer>
-    Catálogo Isabelle · Instagram <strong>@vick_belle17</strong> · Atendimento via WhatsApp
-  </footer>
 
   <!-- BOTÕES FLUTUANTES -->
   <div class="floating-contacts">
@@ -935,15 +834,6 @@
     const slideTitle = document.getElementById("hero-slide-title");
     const slideSub = document.getElementById("hero-slide-sub");
 
-    function atualizarContadores() {
-      const unhas = produtos.filter(p => String(p.categoria || "").toLowerCase() === "unhas").length;
-      const joias = produtos.filter(p => String(p.categoria || "").toLowerCase() === "joias").length;
-      const moveis = produtos.filter(p => String(p.categoria || "").toLowerCase() === "móveis").length;
-      document.getElementById("count-unhas").textContent = `${unhas} ${unhas === 1 ? "item" : "itens"}`;
-      document.getElementById("count-joias").textContent = `${joias} ${joias === 1 ? "item" : "itens"}`;
-      document.getElementById("count-moveis").textContent = `${moveis} ${moveis === 1 ? "item" : "itens"}`;
-    }
-
     function atualizarSlide() {
       if (!produtos.length) return;
       const item = produtos[slideIndex % produtos.length];
@@ -983,11 +873,6 @@
       renderizarCatalogo();
     };
 
-    window.irParaCategoria = function(cat) {
-      selecionarCategoria(cat);
-      document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
-    };
-
     async function carregarProdutos() {
       const { data, error } = await sb.from("produtos").select("*");
       if (error) {
@@ -1005,7 +890,6 @@
       }));
 
       slideIndex = 0;
-      atualizarContadores();
       atualizarSlide();
       iniciarCarrossel();
       renderizarCatalogo();
