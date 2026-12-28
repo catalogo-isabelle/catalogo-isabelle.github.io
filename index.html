@@ -665,7 +665,7 @@
 
       <a href="#topo" class="brand">
         <strong>Isabelle</strong>
-        <span>Catálogo e Studio</span>
+        <span>Catálogo</span>
       </a>
 
       <div class="nav-right">
@@ -678,7 +678,6 @@
     <!-- HERO -->
     <section class="hero">
       <div>
-        <div class="hero-tag">Studio e Boutique · RJ</div>
         <h1>Escolhas feitas para <em>valorizar</em> você.</h1>
         <p>
           Serviços de unhas, semijoias e móveis com preços sempre atualizados e atendimento personalizado pelo WhatsApp.
@@ -724,10 +723,10 @@
 
         <div class="catalog-controls">
           <div class="tabs" id="category-tabs">
-            <button class="tab-btn active" data-cat="Todas">Todas</button>
-            <button class="tab-btn" data-cat="Unhas">Unhas</button>
-            <button class="tab-btn" data-cat="Joias">Joias</button>
-            <button class="tab-btn" data-cat="Móveis">Móveis</button>
+             <button class="tab-btn active" data-cat="Móveis">Móveis</button>
+             <button class="tab-btn" data-cat="Joias">Joias</button>
+             <button class="tab-btn" data-cat="Unhas">Unhas</button>
+             <button class="tab-btn" data-cat="Todas">Todas</button>
           </div>
 
           <div class="search-box">
@@ -813,7 +812,7 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let produtos = [];
-    let categoriaAtiva = "Todas";
+    let categoriaAtiva = "Móveis";
     let produtoEditando = null;
     let slideIndex = 0;
     let slideTimer = null;
@@ -921,6 +920,13 @@
           !termo ||
           String(p.nome || "").toLowerCase().includes(termo);
         return bateCategoria && bateBusca;
+      });
+
+      const ordemCategorias = { "móveis": 1, "joias": 2, "unhas": 3 };
+      filtrados.sort((a, b) => {
+        const pa = ordemCategorias[String(a.categoria || "").trim().toLowerCase()] || 99;
+        const pb = ordemCategorias[String(b.categoria || "").trim().toLowerCase()] || 99;
+        return pa - pb;
       });
 
       if (!filtrados.length) {
