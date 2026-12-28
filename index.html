@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo Isabelle</title>
+  <title>Catálogo Isabelle · Unhas, Joias e Móveis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #fdf8fb;
+      --bg: #f6f8fb;
       --surface: #ffffff;
-      --text: #1f172a;
+      --text: #111827;
       --muted: #64748b;
-      --primary: #db2777;
-      --primary-hover: #be185d;
-      --border: #f1e4ec;
+      --primary: #111827;
+      --primary-hover: #1f2937;
+      --accent: #be185d;
+      --border: #e5e7eb;
       --whatsapp: #16a34a;
       --whatsapp-hover: #15803d;
       --danger: #dc2626;
-      --shadow: 0 10px 28px rgba(219, 39, 119, 0.08);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -34,14 +37,14 @@
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
     }
 
-    /* HEADER */
+    /* HEADER / NAVBAR */
     header {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -53,108 +56,347 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 70px;
-      gap: 12px;
+      height: 76px;
+      gap: 16px;
     }
 
     .brand {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--text);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
     }
 
-    .admin-btn {
-      background: transparent;
+    .brand-mark {
+      width: 44px;
+      height: 44px;
       border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text strong {
+      font-family: 'Cinzel', serif;
+      font-size: 1.02rem;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-text span {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       color: var(--muted);
-      padding: 8px 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn-nav-dark {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 10px 18px;
       border-radius: 10px;
       font-size: 0.85rem;
       font-weight: 600;
+      border: none;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background 0.2s;
     }
 
-    .admin-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+    .btn-nav-dark:hover {
+      background: var(--primary-hover);
     }
 
-    /* BANNER E CONTATOS */
-    .top-section {
-      padding: 28px 0 20px;
+    /* HERO 2 COLUNAS */
+    .hero {
+      padding: 46px 0 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
     }
 
-    .hero-banner {
-      background: linear-gradient(135deg, #fff1f7 0%, #ffffff 100%);
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 24px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #334155;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 3.6vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 500px;
       margin-bottom: 24px;
+    }
+
+    .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-primary-dark {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      box-shadow: var(--shadow);
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.2s;
     }
 
-    .hero-text h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
+    .btn-primary-dark:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface);
       color: var(--text);
-      margin-bottom: 6px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, transform 0.15s ease;
     }
 
-    .hero-text p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 520px;
+    .btn-outline:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
     }
 
-    .hero-actions {
+    .hero-social-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .btn-social {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+    .btn-social-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #334155;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
       font-weight: 600;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-social-mini:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    /* CARD CARROSSEL HERO */
+    .hero-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .carousel-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.2;
+      background: #f8fafc;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(17, 24, 39, 0.65);
       color: #fff;
-      transition: transform 0.18s ease, opacity 0.18s ease;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
     }
 
-    .btn-social:hover {
-      transform: translateY(-2px);
-      opacity: 0.94;
+    .carousel-arrow:hover {
+      background: rgba(17, 24, 39, 0.9);
     }
 
-    .btn-social.wpp {
-      background: var(--whatsapp);
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+
+    .showcase-footer {
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
-    .btn-social.insta {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    .showcase-footer strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.84rem;
     }
 
-    /* FILTROS */
+    /* 3 DIFERENCIAIS */
+    .features-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 12px 0 46px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .feature-card h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .feature-card p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* CABEÇALHO DO CATÁLOGO */
+    .section-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .catalog-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .catalog-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 10px;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
     }
 
     .tabs {
@@ -166,36 +408,37 @@
     .tab-btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 10px 18px;
+      color: #475569;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: #94a3b8;
     }
 
     .tab-btn.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(219, 39, 119, 0.25);
     }
 
     .search-box {
-      flex: 1;
-      min-width: 240px;
-      max-width: 340px;
+      min-width: 210px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.84rem;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -207,30 +450,31 @@
     /* GRADE DE PRODUTOS */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 22px;
-      padding-bottom: 48px;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 20px;
+      padding-bottom: 56px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow);
-      transition: transform 0.22s ease;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .card:hover {
       transform: translateY(-4px);
+      box-shadow: var(--shadow);
     }
 
     .card-img-wrap {
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #f3e8ee;
+      background: #f1f5f9;
       overflow: hidden;
       position: relative;
     }
@@ -247,9 +491,9 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--primary);
-      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text);
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
@@ -257,24 +501,25 @@
     }
 
     .card-body {
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       flex: 1;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
     .card-title {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 700;
       margin-bottom: 4px;
+      color: var(--text);
     }
 
     .card-price {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--text);
     }
 
     .btn-wa {
@@ -283,18 +528,18 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 11px 16px;
+      padding: 10px 14px;
       border-radius: 10px;
-      background: var(--whatsapp);
+      background: var(--primary);
       color: #fff;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       text-decoration: none;
       transition: background 0.2s;
     }
 
     .btn-wa:hover {
-      background: var(--whatsapp-hover);
+      background: var(--whatsapp);
     }
 
     .empty-state {
@@ -319,8 +564,8 @@
     }
 
     .fab {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -331,14 +576,8 @@
       transition: transform 0.2s ease;
     }
 
-    .fab:hover {
-      transform: scale(1.08);
-    }
-
-    .fab.wpp {
-      background: var(--whatsapp);
-    }
-
+    .fab:hover { transform: scale(1.08); }
+    .fab.wpp { background: var(--whatsapp); }
     .fab.insta {
       background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
     }
@@ -467,7 +706,7 @@
       padding: 12px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: #fdf8fb;
+      background: #f8fafc;
     }
 
     .admin-item-info {
@@ -483,10 +722,7 @@
       border-radius: 8px;
     }
 
-    .admin-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .admin-actions { display: flex; gap: 8px; }
 
     .mini-btn {
       padding: 6px 12px;
@@ -514,74 +750,163 @@
     }
 
     footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
       text-align: center;
-      padding: 24px 0 36px;
+      padding: 24px 20px;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 28px; }
+      .features-strip { grid-template-columns: 1fr; }
+      .nav-links a { display: none; }
     }
 
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
-      .search-box { max-width: 100%; }
-      .hero-banner { padding: 22px 18px; }
-      .hero-text h1 { font-size: 1.35rem; }
+      .search-box { width: 100%; }
+      .hero-cta-row { flex-direction: column; }
+      .hero-cta-row a, .hero-cta-row button { justify-content: center; }
     }
   </style>
 </head>
 <body>
 
+  <!-- NAVBAR -->
   <header>
     <div class="container nav">
-      <div class="brand">🦋 Catálogo Isabelle</div>
-      <button class="admin-btn" id="open-admin-btn">🔒 Gestão</button>
+      <a href="#topo" class="brand">
+        <div class="brand-mark">CI</div>
+        <div class="brand-text">
+          <strong>Catálogo Isabelle</strong>
+          <span>Studio &amp; Vitrine</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#catalogo" onclick="selecionarCategoria('Todas')">Catálogo</a>
+        <a href="#catalogo" onclick="selecionarCategoria('Unhas')">Unhas</a>
+        <a href="#catalogo" onclick="selecionarCategoria('Joias')">Joias</a>
+        <a href="#catalogo" onclick="selecionarCategoria('Móveis')">Móveis</a>
+        <button class="btn-nav-dark" id="open-admin-btn">Gestão</button>
+      </nav>
     </div>
   </header>
 
-  <main class="container top-section">
-    <section class="hero-banner">
-      <div class="hero-text">
-        <h1>Bem-vinda ao Catálogo Isabelle</h1>
-        <p>Unhas, joias e móveis selecionados com carinho. Escolha seu item ou agende seu horário direto pelo WhatsApp.</p>
+  <main class="container" id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow-pill">✦ Catálogo Isabelle · Unhas, Joias &amp; Móveis</div>
+        <h1>Beleza, estilo e exclusividade em um só lugar.</h1>
+        <p class="hero-desc">
+          Escolha seu serviço de unhas, sua joia ou o móvel ideal. Confira os valores atualizados na hora e finalize seu pedido ou agendamento direto pelo WhatsApp.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#catalogo" class="btn-primary-dark">Explorar Catálogo</a>
+          <a href="https://wa.me/5521976885347?text=Ol%C3%A1!%20Vim%20pelo%20Cat%C3%A1logo%20Isabelle%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20ou%20tirar%20d%C3%BAvidas." target="_blank" rel="noopener" class="btn-outline">
+            Agendar no WhatsApp
+          </a>
+        </div>
+
+        <div class="hero-social-row">
+          <a href="https://wa.me/5521976885347?text=Ol%C3%A1!%20Vim%20pelo%20Cat%C3%A1logo%20Isabelle!" target="_blank" rel="noopener" class="btn-social-mini">
+            💬 WhatsApp
+          </a>
+          <a href="https://www.instagram.com/vick_belle17/" target="_blank" rel="noopener" class="btn-social-mini">
+            📸 Instagram
+          </a>
+          <button type="button" class="btn-social-mini" id="share-btn">
+            🔗 Indicar Catálogo
+          </button>
+        </div>
       </div>
-      <div class="hero-actions">
-        <a href="https://wa.me/5521976885347?text=Ol%C3%A1!%20Vim%20pelo%20Cat%C3%A1logo%20Isabelle%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn-social wpp">
-          💬 Falar no WhatsApp
-        </a>
-        <a href="https://www.instagram.com/vick_belle17/" target="_blank" rel="noopener" class="btn-social insta">
-          📸 Seguir no Instagram
-        </a>
+
+      <!-- CARROSSEL DE DESTAQUE -->
+      <div class="hero-showcase">
+        <div class="carousel-wrap">
+          <img id="hero-slide-img" src="https://via.placeholder.com/600x480?text=Catálogo+Isabelle" alt="Destaque Catálogo Isabelle">
+          <button class="carousel-arrow prev" id="slide-prev" aria-label="Anterior">‹</button>
+          <button class="carousel-arrow next" id="slide-next" aria-label="Próximo">›</button>
+        </div>
+        <div class="showcase-footer">
+          <div>
+            <strong id="hero-slide-title">Catálogo Isabelle</strong>
+            <span id="hero-slide-sub">Unhas, Joias e Móveis</span>
+          </div>
+          <div style="text-align: right;">
+            <span>Perfil Oficial</span>
+            <strong>@vick_belle17</strong>
+          </div>
+        </div>
       </div>
     </section>
 
-    <div class="controls">
-      <div class="tabs" id="category-tabs">
-        <button class="tab-btn active" data-cat="Todas">Todas</button>
-        <button class="tab-btn" data-cat="Unhas">Unhas</button>
-        <button class="tab-btn" data-cat="Joias">Joias</button>
-        <button class="tab-btn" data-cat="Móveis">Móveis</button>
+    <!-- 3 DIFERENCIAIS -->
+    <section class="features-strip">
+      <div class="feature-card">
+        <div class="feature-icon">💅</div>
+        <div>
+          <h4>Escolha por Categoria</h4>
+          <p>Unhas, joias e móveis organizados em vitrine rápida.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✨</div>
+        <div>
+          <h4>Valores Atualizados</h4>
+          <p>Preços sincronizados em tempo real pelo painel.</p>
+        </div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <div>
+          <h4>Confirmação no WhatsApp</h4>
+          <p>Atendimento direto para agendar ou reservar seu item.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo">
+      <div class="section-eyebrow">// Catálogo · Valores Iniciais</div>
+      <div class="catalog-header">
+        <h2>Nossos Produtos</h2>
+
+        <div class="controls">
+          <div class="tabs" id="category-tabs">
+            <button class="tab-btn active" data-cat="Todas">Todas</button>
+            <button class="tab-btn" data-cat="Unhas">Unhas</button>
+            <button class="tab-btn" data-cat="Joias">Joias</button>
+            <button class="tab-btn" data-cat="Móveis">Móveis</button>
+          </div>
+
+          <div class="search-box">
+            <input type="text" id="search-input" placeholder="Buscar produto...">
+          </div>
+        </div>
       </div>
 
-      <div class="search-box">
-        <input type="text" id="search-input" placeholder="🔍 Pesquisar produto...">
+      <div class="grid" id="catalog-grid">
+        <div class="empty-state">Carregando produtos...</div>
       </div>
-    </div>
-
-    <div class="grid" id="catalog-grid">
-      <div class="empty-state">Carregando produtos...</div>
-    </div>
+    </section>
   </main>
 
   <footer>
-    Catálogo Isabelle · Atendimento via WhatsApp &amp; Instagram (@vick_belle17)
+    Catálogo Isabelle · Atendimento via WhatsApp &amp; Instagram (<strong>@vick_belle17</strong>)
   </footer>
 
   <!-- BOTÕES FLUTUANTES -->
   <div class="floating-contacts">
     <a href="https://www.instagram.com/vick_belle17/" target="_blank" rel="noopener" class="fab insta" title="Instagram @vick_belle17">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
     </a>
     <a href="https://wa.me/5521976885347?text=Ol%C3%A1!%20Vim%20pelo%20Cat%C3%A1logo%20Isabelle!" target="_blank" rel="noopener" class="fab wpp" title="WhatsApp">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
     </a>
   </div>
 
@@ -599,7 +924,7 @@
       </div>
 
       <form id="product-form">
-        <h4 id="form-title" style="margin-bottom: 14px; color: var(--primary);">+ Cadastrar Novo Item</h4>
+        <h4 id="form-title" style="margin-bottom: 14px; color: var(--text);">+ Cadastrar Novo Item</h4>
         <div class="form-grid">
           <div class="field">
             <label>Nome do Item *</label>
@@ -648,6 +973,8 @@
     let produtos = [];
     let categoriaAtiva = "Todas";
     let produtoEditando = null;
+    let slideIndex = 0;
+    let slideTimer = null;
 
     const grid = document.getElementById("catalog-grid");
     const adminList = document.getElementById("admin-list");
@@ -661,8 +988,56 @@
     const cancelEditBtn = document.getElementById("cancel-edit-btn");
     const fotoInput = document.getElementById("p-foto");
     const previewImg = document.getElementById("p-preview");
+    const slideImg = document.getElementById("hero-slide-img");
+    const slideTitle = document.getElementById("hero-slide-title");
+    const slideSub = document.getElementById("hero-slide-sub");
 
-    // 1. CARREGAR PRODUTOS DO SUPABASE
+    // 1. CARROSSEL DO HERO
+    function atualizarSlide() {
+      if (!produtos.length) return;
+      const item = produtos[slideIndex % produtos.length];
+      slideImg.src = item.imagem;
+      slideTitle.textContent = item.nome;
+      slideSub.textContent = `${item.categoria} · R$ ${item.preco.toFixed(2).replace(".", ",")}`;
+    }
+
+    function iniciarCarrossel() {
+      if (slideTimer) clearInterval(slideTimer);
+      if (produtos.length <= 1) return;
+      slideTimer = setInterval(() => {
+        slideIndex = (slideIndex + 1) % produtos.length;
+        atualizarSlide();
+      }, 4000);
+    }
+
+    document.getElementById("slide-prev").addEventListener("click", () => {
+      if (!produtos.length) return;
+      slideIndex = (slideIndex - 1 + produtos.length) % produtos.length;
+      atualizarSlide();
+      iniciarCarrossel();
+    });
+
+    document.getElementById("slide-next").addEventListener("click", () => {
+      if (!produtos.length) return;
+      slideIndex = (slideIndex + 1) % produtos.length;
+      atualizarSlide();
+      iniciarCarrossel();
+    });
+
+    // 2. COMPARTILHAR / INDICAR CATÁLOGO
+    document.getElementById("share-btn").addEventListener("click", async () => {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Catálogo Isabelle", text: "Confira o Catálogo Isabelle (Unhas, Joias e Móveis)!", url });
+        } catch {}
+      } else {
+        await navigator.clipboard.writeText(url);
+        alert("Link do catálogo copiado! Agora é só colar e compartilhar.");
+      }
+    });
+
+    // 3. CARREGAR PRODUTOS DO SUPABASE
     async function carregarProdutos() {
       const { data, error } = await sb.from("produtos").select("*");
       if (error) {
@@ -679,11 +1054,14 @@
         imagem: item.imagem_url || FOTO_PADRAO
       }));
 
+      slideIndex = 0;
+      atualizarSlide();
+      iniciarCarrossel();
       renderizarCatalogo();
       renderizarAdmin();
     }
 
-    // 2. UPLOAD DA FOTO PARA O BUCKET
+    // 4. UPLOAD DA FOTO PARA O BUCKET
     async function subirFoto(file) {
       const extensao = file.name.split(".").pop().toLowerCase();
       const nomeArquivo = `produtos/${crypto.randomUUID()}.${extensao}`;
@@ -698,7 +1076,16 @@
       return data.publicUrl;
     }
 
-    // 3. RENDERIZAR VITRINE DO CLIENTE
+    // 5. SELECIONAR CATEGORIA
+    window.selecionarCategoria = function(cat) {
+      categoriaAtiva = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === cat);
+      });
+      renderizarCatalogo();
+    };
+
+    // 6. RENDERIZAR VITRINE DO CLIENTE
     function renderizarCatalogo() {
       const termo = searchInput.value.trim().toLowerCase();
 
@@ -725,7 +1112,7 @@
           : `Olá! Vi o item '${item.nome}' por R$ ${item.preco.toFixed(2)} no catálogo e gostaria de comprar.`;
 
         const linkWa = `https://wa.me/${TELEFONE_WHATSAPP}?text=${encodeURIComponent(msg)}`;
-        const textoBtn = catItem === "unhas" ? "💬 Agendar" : "💬 Comprar";
+        const textoBtn = catItem === "unhas" ? "Agendar no WhatsApp" : "Comprar no WhatsApp";
 
         return `
           <article class="card">
@@ -745,7 +1132,7 @@
       }).join("");
     }
 
-    // 4. RENDERIZAR LISTA DO ADMIN
+    // 7. RENDERIZAR LISTA DO ADMIN
     function renderizarAdmin() {
       if (!produtos.length) {
         adminList.innerHTML = `<div class="empty-state">Nenhum produto cadastrado.</div>`;
@@ -771,7 +1158,7 @@
       `).join("");
     }
 
-    // 5. EDITAR / EXCLUIR / CADASTRAR
+    // 8. EDITAR / EXCLUIR / CADASTRAR
     window.editarItem = function(id) {
       const item = produtos.find(p => String(p.id) === String(id));
       if (!item) return;
@@ -854,14 +1241,9 @@
       }
     });
 
-    // 6. EVENTOS DE FILTRO, BUSCA, MODAL E ZOOM
+    // 9. EVENTOS
     document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        categoriaAtiva = btn.dataset.cat;
-        renderizarCatalogo();
-      });
+      btn.addEventListener("click", () => selecionarCategoria(btn.dataset.cat));
     });
 
     searchInput.addEventListener("input", renderizarCatalogo);
