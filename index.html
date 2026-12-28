@@ -833,6 +833,19 @@
     const slideTitle = document.getElementById("hero-slide-title");
     const slideSub = document.getElementById("hero-slide-sub");
 
+    function atualizarContadoresAbas() {
+      const contar = cat => produtos.filter(p =>
+        cat === "Todas" ||
+        String(p.categoria || "").trim().toLowerCase() === cat.toLowerCase()
+      ).length;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const cat = btn.dataset.cat;
+        const qtd = contar(cat);
+        btn.textContent = `${cat} (${qtd})`;
+      });
+    }
+
     function atualizarSlide() {
       if (!produtos.length) return;
       const item = produtos[slideIndex % produtos.length];
@@ -889,6 +902,7 @@
       }));
 
       slideIndex = 0;
+      atualizarContadoresAbas();
       atualizarSlide();
       iniciarCarrossel();
       renderizarCatalogo();
